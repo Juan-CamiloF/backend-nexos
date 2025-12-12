@@ -1,0 +1,37 @@
+version: "3.9"
+services:
+  backend:
+    image: 'backend:1'
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/backend
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_PROFILES_ACTIVE=dev
+    networks:
+      - backend_network
+
+  db:
+    image: 'postgres:latest'
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_DB=backend
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - backend:/var/lib/postgresql/data
+    networks:
+      - backend_network
+
+volumes:
+  backend:
+
+networks:
+  backend_network:
+    driver: bridge
