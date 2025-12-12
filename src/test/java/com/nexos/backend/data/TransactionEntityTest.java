@@ -9,7 +9,7 @@ public class TransactionEntityTest {
 
     public static TransactionEntity TRANSACION() {
         TransactionEntity transactionEntity = new TransactionEntity();
-        transactionEntity.setTransactionId(1L);
+        transactionEntity.setTransactionId(106490233224914911L);
         transactionEntity.setAmount(BigDecimal.TEN);
         transactionEntity.setDate(LocalDateTime.now());
         transactionEntity.setAnnulled(false);

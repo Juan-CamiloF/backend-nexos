@@ -76,6 +76,9 @@ Jacoco: [http://localhost:63342/backend/target/site/jacoco/index.html](http://lo
 backend-nexos.postman_collection.json
 ```
 
+### Jacoco Report
+![img.png](img.png)
+
 ### Documentación Flujo de operaciones – Backend Nexos
 
 #### Módulo: CARD
